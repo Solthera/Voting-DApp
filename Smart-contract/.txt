@@ -1,0 +1,12 @@
+Contract Address = 0xB16E9D2DA8Ef42D7024286f8410E918Ff24caAd7
+
+=== Deployment JSON for Frontend ===
+{   
+  "contractAddress": "0xb16e9d2da8ef42d7024286f8410e918ff24caad7",
+  "network": "sepolia",
+  "blockNumber": 9065426,
+  "gasUsed": 982686
+}
+
+
+To generate ABI = forge inspect src/VotingContract.sol:VotingContract abi --json > VotingContactABI.json 
