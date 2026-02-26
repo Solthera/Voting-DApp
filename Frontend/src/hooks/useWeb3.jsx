@@ -76,6 +76,13 @@ export const Web3Provider = ({ children }) => {
   const connectWallet = async () => {
     try {
       const injectedProvider = getMetaMaskProvider();
+      
+      // Request permissions first to force the wallet selection popup
+      await injectedProvider.request({
+        method: "wallet_requestPermissions",
+        params: [{ eth_accounts: {} }],
+      });
+
       const accounts = await injectedProvider.request({
         method: "eth_requestAccounts",
       });

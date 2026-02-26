@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { useWeb3 } from "../hooks/useWeb3";
-import "../style/PollDetail.css";
 
 const PollDetail = ({ poll, onBack }) => {
   const { contract, account, isConnected } = useWeb3();
@@ -20,19 +19,11 @@ const PollDetail = ({ poll, onBack }) => {
   const fetchPollDetails = async () => {
     try {
       setLoading(true);
-
-      // Ambil info dari contract
       const pollInfo = await contract.getPollInfo(poll.id);
       const pollOptions = await contract.getPollOptions(poll.id);
       const pollResults = await contract.getPollResults(poll.id);
 
-      // Hitung total votes
-      const totalVotes = pollResults.reduce(
-        (sum, votes) => sum + Number(votes),
-        0
-      );
-
-      // Format options
+      const totalVotes = pollResults.reduce((sum, votes) => sum + Number(votes), 0);
       const options = pollOptions.map((optionText, index) => ({
         text: optionText,
         votes: Number(pollResults[index]),
@@ -44,12 +35,12 @@ const PollDetail = ({ poll, onBack }) => {
 
       setPollData({
         id: poll.id,
-        question: pollInfo[0], // question
-        creator: pollInfo[1], // creator
+        question: pollInfo[0],
+        creator: pollInfo[1],
         endTime,
         totalVotes,
         options,
-        isActive: currentTime < endTime, // ✅ dihitung manual
+        isActive: currentTime < endTime && pollInfo[3],
       });
     } catch (error) {
       console.error("Error fetching poll details:", error);
@@ -68,327 +59,229 @@ const PollDetail = ({ poll, onBack }) => {
   };
 
   const handleVote = async () => {
-    if (selectedOption === null) {
-      alert("Please select an option to vote");
-      return;
-    }
-
+    if (selectedOption === null) return;
     setIsVoting(true);
-
     try {
       const tx = await contract.vote(poll.id, selectedOption);
-      console.log("Vote transaction sent:", tx.hash);
-
       await tx.wait();
-      console.log("Vote confirmed");
-
       await fetchPollDetails();
       await checkUserVote();
-
-      alert("🎉 Vote submitted successfully!");
     } catch (error) {
       console.error("Error voting:", error);
-
       let errorMessage = "Failed to submit vote. ";
-      if (error.code === 4001) {
-        errorMessage += "Transaction was rejected by user.";
-      } else if (error.message.includes("already voted")) {
-        errorMessage += "You have already voted on this poll.";
-      } else if (error.message.includes("Poll has ended")) {
-        errorMessage += "This poll has already ended.";
-      } else if (error.message.includes("insufficient funds")) {
-        errorMessage += "Insufficient funds for gas fees.";
-      } else {
-        errorMessage += "Please try again.";
-      }
-
+      if (error.code === 4001) errorMessage += "Transaction was rejected.";
+      else if (error.message.includes("already voted")) errorMessage += "You have already voted.";
+      else if (error.message.includes("Poll has ended")) errorMessage += "Poll ended.";
+      else errorMessage += "Please try again.";
       alert(errorMessage);
     } finally {
       setIsVoting(false);
     }
   };
 
-  const formatAddress = (address) =>
-    `${address.slice(0, 6)}...${address.slice(-4)}`;
+  const formatAddress = (address) => `${address.slice(0, 6)}...${address.slice(-4)}`;
 
   const formatTimeRemaining = (endTime) => {
-    const now = Math.floor(Date.now() / 1000);
-    const remaining = endTime - now;
-
-    if (remaining <= 0) return "Poll has ended";
-
+    const remaining = endTime - Math.floor(Date.now() / 1000);
+    if (remaining <= 0) return "Ended";
     const days = Math.floor(remaining / 86400);
     const hours = Math.floor((remaining % 86400) / 3600);
     const minutes = Math.floor((remaining % 3600) / 60);
-
-    if (days > 0) return `${days}d ${hours}h remaining`;
-    if (hours > 0) return `${hours}h ${minutes}m remaining`;
-    return `${minutes}m remaining`;
+    if (days > 0) return `${days}d ${hours}h`;
+    if (hours > 0) return `${hours}h ${minutes}m`;
+    return `${minutes}m`;
   };
 
-  const getPercentage = (votes, total) =>
-    total === 0 ? 0 : ((votes / total) * 100).toFixed(1);
+  const getPercentage = (votes, total) => total === 0 ? 0 : ((votes / total) * 100).toFixed(1);
 
   const getWinningOption = () => {
     if (!pollData || pollData.options.length === 0) return null;
-
     const maxVotes = Math.max(...pollData.options.map((o) => o.votes));
-
-    // Ambil semua option dengan votes == maxVotes
+    if (maxVotes === 0) return null;
     const winners = pollData.options.filter((o) => o.votes === maxVotes);
-
-    if (winners.length > 1) {
-      return { tie: true, winners };
-    }
-
-    return { tie: false, winner: winners[0] };
+    return winners.length > 1 ? { tie: true, winners } : { tie: false, winner: winners[0] };
   };
 
-  if (!isConnected) {
-    return (
-      <div className="poll-detail">
-        <div className="connect-prompt">
-          <h2>🔐 Connect Wallet Required</h2>
-          <p>Please connect your wallet to view poll details.</p>
-          <button onClick={onBack} className="back-btn">
-            ← Back to Dashboard
-          </button>
-        </div>
-      </div>
-    );
-  }
+  if (!isConnected) return null;
 
   if (loading) {
     return (
-      <div className="poll-detail">
-        <div className="loading-container">
-          <div className="loading-spinner"></div>
-          <p>Loading poll details...</p>
-        </div>
+      <div className="flex flex-col items-center justify-center py-32 space-y-4">
+        <div className="spinner w-12 h-12"></div>
+        <p className="text-slate-400 font-medium">Loading poll details...</p>
       </div>
     );
   }
 
-  if (!pollData) {
-    return (
-      <div className="poll-detail">
-        <div className="error-container">
-          <h2>❌ Poll Not Found</h2>
-          <p>The requested poll could not be loaded.</p>
-          <button onClick={onBack} className="back-btn">
-            ← Back to Dashboard
-          </button>
-        </div>
-      </div>
-    );
-  }
+  if (!pollData) return (
+    <div className="text-center py-20">
+      <h2 className="text-2xl font-bold text-white mb-4">Poll Not Found</h2>
+      <button onClick={onBack} className="btn-secondary mx-auto">← Back to Dashboard</button>
+    </div>
+  );
 
   const winningOption = getWinningOption();
 
   return (
-    <div className="poll-detail">
-      <div className="poll-detail-container">
-        {/* Header */}
-        <div className="poll-header">
-          <button onClick={onBack} className="back-btn">
-            ← Back to Dashboard
-          </button>
+    <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <button onClick={onBack} className="mb-6 flex items-center gap-2 text-slate-400 hover:text-white transition-colors font-medium">
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Back to Dashboard
+      </button>
 
-          <div className="poll-status">
-            <span
-              className={`status-badge ${
-                pollData.isActive ? "active" : "ended"
-              }`}
-            >
-              {pollData.isActive ? "🟢 Active" : "🔴 Ended"}
-            </span>
-            <span className="poll-id">Poll #{pollData.id}</span>
-          </div>
+      <div className="glass-card p-6 sm:p-10 mb-8">
+        <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+          <span className={`status-badge text-sm px-4 py-1.5 ${pollData.isActive ? "status-active" : "status-ended"}`}>
+            {pollData.isActive ? "🟢 Active Poll" : "🔴 Poll Ended"}
+          </span>
+          <span className="bg-slate-900/50 text-slate-400 font-mono px-3 py-1.5 rounded-lg border border-slate-700/50">
+            ID: #{pollData.id}
+          </span>
         </div>
 
-        {/* Poll Info */}
-        <div className="poll-info">
-          <h1 className="poll-question">{pollData.question}</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold text-white mb-8 leading-tight">{pollData.question}</h1>
 
-          <div className="poll-meta">
-            <div className="meta-grid">
-              <div className="meta-item">
-                <span className="meta-label">Created by:</span>
-                <span className="meta-value">
-                  {pollData.creator.toLowerCase() === account.toLowerCase()
-                    ? "You"
-                    : formatAddress(pollData.creator)}
-                </span>
-              </div>
-
-              <div className="meta-item">
-                <span className="meta-label">Total votes:</span>
-                <span className="meta-value">{pollData.totalVotes}</span>
-              </div>
-
-              <div className="meta-item">
-                <span className="meta-label">Status:</span>
-                <span
-                  className={`meta-value ${
-                    pollData.isActive ? "active-text" : "ended-text"
-                  }`}
-                >
-                  {formatTimeRemaining(pollData.endTime)}
-                </span>
-              </div>
-
-              <div className="meta-item">
-                <span className="meta-label">End time:</span>
-                <span className="meta-value">
-                  {new Date(pollData.endTime * 1000).toLocaleString()}
-                </span>
-              </div>
-            </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-slate-900/40 rounded-2xl p-6 border border-slate-700/50">
+          <div>
+            <p className="text-sm text-slate-500 mb-1">Creator</p>
+            <p className="font-mono text-slate-300 font-medium">
+              {pollData.creator.toLowerCase() === account.toLowerCase() ? "You" : formatAddress(pollData.creator)}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-slate-500 mb-1">Total Votes</p>
+            <p className="text-blue-400 font-bold text-lg">{pollData.totalVotes}</p>
+          </div>
+          <div>
+            <p className="text-sm text-slate-500 mb-1">Status</p>
+            <p className={`font-medium ${pollData.isActive ? "text-emerald-400" : "text-rose-400"}`}>
+              {formatTimeRemaining(pollData.endTime)}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-slate-500 mb-1">End Date</p>
+            <p className="text-slate-300 font-medium text-sm">
+              {new Date(pollData.endTime * 1000).toLocaleDateString()}
+            </p>
           </div>
         </div>
+      </div>
 
-        {/* Voting Section */}
-        {pollData.isActive && !hasVoted && (
-          <div className="voting-section">
-            <h3>🗳️ Cast Your Vote</h3>
-            <div className="voting-options">
-              {pollData.options.map((option, index) => (
-                <label key={index} className="voting-option">
-                  <input
-                    type="radio"
-                    name="vote"
-                    value={index}
-                    checked={selectedOption === index}
-                    onChange={() => setSelectedOption(index)}
-                  />
-                  <span className="option-text">{option.text}</span>
-                </label>
-              ))}
-            </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        {/* Left Col: Voting / Options */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="glass-card p-6 sm:p-8">
+            <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+              {pollData.isActive && !hasVoted ? "🗳️ Cast Your Vote" : "📊 Poll Options"}
+            </h3>
 
-            <button
-              className="vote-btn"
-              onClick={handleVote}
-              disabled={selectedOption === null || isVoting}
-            >
-              {isVoting ? (
-                <>
-                  <div className="loading-spinner-small"></div>
-                  Submitting Vote...
-                </>
-              ) : (
-                "Submit Vote"
-              )}
-            </button>
-          </div>
-        )}
+            <div className="space-y-4">
+              {pollData.options.map((option, index) => {
+                const percentage = getPercentage(option.votes, pollData.totalVotes);
+                const isWinner = !pollData.isActive && winningOption && (winningOption.tie ? winningOption.winners.some(w => w.index === index) : winningOption.winner.index === index);
 
-        {/* User Vote Status */}
-        {hasVoted && (
-          <div className="vote-status">
-            <div className="vote-status-card">
-              <span className="vote-icon">✅</span>
-              <div className="vote-status-text">
-                <h4>You have voted!</h4>
-                <p>Thank you for participating in this poll.</p>
-              </div>
-            </div>
-          </div>
-        )}
+                return (
+                  <label 
+                    key={index} 
+                    className={`block relative overflow-hidden rounded-xl border transition-all ${
+                      pollData.isActive && !hasVoted
+                        ? selectedOption === index 
+                          ? "border-blue-500 bg-blue-500/10 shadow-[0_0_15px_rgba(59,130,246,0.15)]" 
+                          : "border-slate-700/50 bg-slate-800/50 hover:border-slate-500 hover:bg-slate-700/50 cursor-pointer"
+                        : isWinner 
+                          ? "border-amber-500/50 bg-amber-500/5" 
+                          : "border-slate-700/30 bg-slate-900/30"
+                    }`}
+                    onClick={() => pollData.isActive && !hasVoted && setSelectedOption(index)}
+                  >
+                    {/* Progress Bar Background */}
+                    {(hasVoted || !pollData.isActive) && (
+                      <div 
+                        className={`absolute top-0 left-0 h-full transition-all duration-1000 ease-out ${isWinner ? 'bg-amber-500/10' : 'bg-blue-500/10'}`} 
+                        style={{ width: `${percentage}%` }}
+                      ></div>
+                    )}
 
-        {/* Poll Ended */}
-        {!pollData.isActive && (
-          <div className="poll-ended">
-            <div className="poll-ended-card">
-              <span className="ended-icon">🏁</span>
-              <div className="ended-text">
-                <h4>Poll has ended</h4>
-                <p>Voting is now closed. View the final results below.</p>
-              </div>
-            </div>
-          </div>
-        )}
+                    <div className="relative z-10 p-4 sm:p-5 flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-4 flex-1">
+                        {pollData.isActive && !hasVoted && (
+                          <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${selectedOption === index ? 'border-blue-500' : 'border-slate-500'}`}>
+                            {selectedOption === index && <div className="w-2.5 h-2.5 bg-blue-500 rounded-full"></div>}
+                          </div>
+                        )}
+                        <span className={`font-medium sm:text-lg ${pollData.isActive && !hasVoted ? (selectedOption === index ? 'text-white' : 'text-slate-300') : 'text-slate-200'}`}>
+                          {option.text}
+                        </span>
+                        {isWinner && <span className="text-amber-400 text-sm font-bold bg-amber-500/10 px-2 py-0.5 rounded ml-auto">🏆 Winner</span>}
+                      </div>
 
-        {/* Results Section */}
-        <div className="results-section">
-          <div className="results-header">
-            <h3>📊 Results</h3>
-            {!pollData.isActive && winningOption && (
-              <div className="winner-badge">
-                {winningOption.tie
-                  ? `🤝 Tie between: ${winningOption.winners
-                      .map((w) => w.text)
-                      .join(" & ")}`
-                  : `🏆 Winner: ${winningOption.winner.text}`}
-              </div>
-            )}
-          </div>
-
-          <div className="results-container">
-            {pollData.options.map((option, index) => {
-              const percentage = getPercentage(
-                option.votes,
-                pollData.totalVotes
-              );
-              const isWinner =
-                !pollData.isActive &&
-                winningOption &&
-                option.index === winningOption.index;
-
-              return (
-                <div
-                  key={index}
-                  className={`result-item ${isWinner ? "winner" : ""}`}
-                >
-                  <div className="result-header">
-                    <div className="option-info">
-                      <span className="option-text">{option.text}</span>
-                      {isWinner && (
-                        <span className="winner-label">🏆 Winner</span>
+                      {(hasVoted || !pollData.isActive) && (
+                        <div className="text-right shrink-0">
+                          <p className="text-white font-bold">{percentage}%</p>
+                          <p className="text-xs text-slate-500">{option.votes} votes</p>
+                        </div>
                       )}
                     </div>
-                    <div className="vote-stats">
-                      <span className="vote-count">{option.votes} votes</span>
-                      <span className="percentage">{percentage}%</span>
-                    </div>
-                  </div>
-
-                  <div className="progress-bar">
-                    <div
-                      className={`progress-fill ${
-                        isWinner ? "winner-fill" : ""
-                      }`}
-                      style={{ width: `${percentage}%` }}
-                    ></div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {pollData.totalVotes === 0 && (
-            <div className="no-votes">
-              <span className="no-votes-icon">📭</span>
-              <p>No votes cast yet</p>
+                  </label>
+                );
+              })}
             </div>
-          )}
+
+            {pollData.isActive && !hasVoted && (
+              <button
+                className="btn-primary w-full mt-8 py-4 text-lg"
+                onClick={handleVote}
+                disabled={selectedOption === null || isVoting}
+              >
+                {isVoting ? <><div className="spinner"></div> Submitting to Blockchain...</> : "Submit Vote"}
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* Actions */}
-        <div className="poll-actions">
-          <button onClick={fetchPollDetails} className="refresh-btn">
-            🔄 Refresh Data
-          </button>
-          <button
-            onClick={() => {
-              const url = window.location.href;
-              navigator.clipboard.writeText(url);
-              alert("Poll URL copied to clipboard!");
-            }}
-            className="share-btn"
-          >
-            📋 Share Poll
-          </button>
+        {/* Right Col: Status / Actions */}
+        <div className="lg:col-span-5 space-y-6">
+          {hasVoted && (
+            <div className="glass-card p-6 border-emerald-500/20 bg-emerald-500/5">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-xl shrink-0">✅</div>
+                <div>
+                  <h4 className="text-emerald-400 font-bold text-lg mb-1">Vote Recorded</h4>
+                  <p className="text-slate-400 text-sm">Your vote has been successfully recorded on the blockchain. Thank you for participating!</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {!pollData.isActive && (
+            <div className="glass-card p-6 border-rose-500/20 bg-rose-500/5">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-xl shrink-0">🏁</div>
+                <div>
+                  <h4 className="text-rose-400 font-bold text-lg mb-1">Poll Concluded</h4>
+                  <p className="text-slate-400 text-sm">This poll has ended and no further votes can be cast. Final results are shown.</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="glass-card p-6">
+            <h3 className="text-lg font-bold text-white mb-4">Actions</h3>
+            <div className="space-y-3">
+              <button onClick={fetchPollDetails} className="w-full btn-secondary justify-start">
+                🔄 Refresh Results
+              </button>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(window.location.href);
+                  alert("Link copied!");
+                }}
+                className="w-full btn-secondary justify-start"
+              >
+                🔗 Share Poll Link
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

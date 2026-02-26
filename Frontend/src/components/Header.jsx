@@ -4,12 +4,14 @@ import HeaderActions from "./HeaderAction";
 
 function Header({ currentPage, handleNavigation, isConnected, account, formatAddress, connectWallet, disconnectWallet }) {
   return (
-    <header className="app-header">
-      <div className="header-content">
+    <header className="glass-panel sticky top-0 z-50 py-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center flex-wrap gap-4">
         <h1
-          className="app-title"
+          className="text-2xl font-bold gradient-text cursor-pointer hover:scale-105 transition-transform tracking-wider uppercase"
           onClick={() => handleNavigation("dashboard")}
-          title="Go to Dashboard">VoteMaster</h1>
+          title="Go to Dashboard">
+          VoteMaster
+        </h1>
 
         <Navigation currentPage={currentPage} handleNavigation={handleNavigation} />
 

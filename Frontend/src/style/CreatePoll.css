@@ -1,8 +1,8 @@
 .create-poll {
   min-height: 90.5vh;
   padding: 2rem 1rem;
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
-  border-radius: 30px;
+  background: #0a0e27;
+  border-radius: 0;
 }
 
 .create-poll-container {
@@ -21,13 +21,15 @@
 }
 
 .connect-prompt h2 {
-  color: #2d3748;
+  color: #00d9ff;
   margin-bottom: 1rem;
   font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .connect-prompt p {
-  color: #718096;
+  color: #a0a6b8;
   font-size: 1.1rem;
 }
 
@@ -38,27 +40,30 @@
 }
 
 .form-header h2 {
-  color: #2d3748;
+  color: #00d9ff;
   margin-bottom: 0.5rem;
   font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .form-header p {
-  color: #718096;
+  color: #a0a6b8;
   font-size: 1.2rem;
 }
 
 /* Poll Form */
 .poll-form {
-  background: white;
+  background: #16192a;
   padding: 3rem;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  box-shadow: none;
   margin-bottom: 2rem;
+  border: 2px solid #1e2139;
 }
 
 .form-group {
-  margin-bottom: 2  rem;
+  margin-bottom: 2rem;
 }
 
 .form-label {
@@ -66,74 +71,80 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.75rem;
-  font-weight: 600;
-  color: #2d3748;
+  font-weight: 700;
+  color: #e4e6eb;
   font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .char-count {
   font-size: 0.875rem;
-  color: #718096;
+  color: #5a5f73;
   font-weight: 400;
 }
 
 .info-text {
   font-size: 0.875rem;
-  color: #718096;
+  color: #5a5f73;
   font-weight: 400;
 }
 
 .form-input {
   width: 100%;
   padding: 1rem;
-  border: 2px solid #e2e8f0;
-  border-radius: 10px;
+  border: 2px solid #1e2139;
+  border-radius: 4px;
   font-size: 1rem;
   transition: all 0.3s ease;
   box-sizing: border-box;
+  background: #0f1229;
+  color: #e4e6eb;
 }
 
 .form-input:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #00d9ff;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
 }
 
 .form-input.error {
-  border-color: #e53e3e;
-  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+  border-color: #ff6b6b;
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
 }
 
 .form-textarea {
   width: 100%;
   padding: 1rem;
-  border: 2px solid #e2e8f0;
-  border-radius: 10px;
+  border: 2px solid #1e2139;
+  border-radius: 4px;
   font-size: 1rem;
   resize: vertical;
   min-height: 100px;
   transition: all 0.3s ease;
   box-sizing: border-box;
   font-family: inherit;
+  background: #0f1229;
+  color: #e4e6eb;
 }
 
 .form-textarea:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #00d9ff;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
 }
 
 .form-textarea.error {
-  border-color: #e53e3e;
-  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+  border-color: #ff6b6b;
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
 }
 
 .error-message {
   display: block;
-  color: #e53e3e;
+  color: #ff6b6b;
   font-size: 0.875rem;
   margin-top: 0.5rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Options */
@@ -153,35 +164,39 @@
 }
 
 .remove-option-btn {
-  background: #fed7d7;
-  color: #e53e3e;
-  border: none;
+  background: transparent;
+  color: #ff6b6b;
+  border: 2px solid #ff6b6b;
   padding: 0.75rem;
-  border-radius: 8px;
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.3s ease;
   flex-shrink: 0;
+  font-weight: 700;
 }
 
 .remove-option-btn:hover {
-  background: #feb2b2;
-  transform: scale(1.05);
+  background: rgba(255, 107, 107, 0.1);
+  transform: none;
 }
 
 .add-option-btn {
-  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
-  color: white;
-  border: none;
+  background: transparent;
+  color: #00d9ff;
+  border: 2px solid #00d9ff;
   padding: 0.75rem 1.5rem;
-  border-radius: 10px;
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-weight: 500;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .add-option-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+  transform: none;
+  background: rgba(0, 217, 255, 0.1);
+  box-shadow: none;
 }
 
 /* Duration */
@@ -197,10 +212,11 @@
 
 .form-select {
   padding: 1rem;
-  border: 2px solid #e2e8f0;
-  border-radius: 10px;
+  border: 2px solid #1e2139;
+  border-radius: 4px;
   font-size: 1rem;
-  background: white;
+  background: #0f1229;
+  color: #e4e6eb;
   cursor: pointer;
   transition: all 0.3s ease;
   flex-shrink: 0;
@@ -209,15 +225,17 @@
 
 .form-select:focus {
   outline: none;
-  border-color: #9398af;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #00d9ff;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
 }
 
 .estimated-end {
   padding: 1rem;
-  background: linear-gradient(135deg, #bee3f8 0%, #90cdf4 100%);
-  border-radius: 10px;
+  background: rgba(0, 217, 255, 0.1);
+  border-radius: 4px;
   margin-top: 1rem;
+  border: 1px solid #00d9ff;
+  color: #00d9ff;
 }
 
 /* Form Actions */
@@ -227,28 +245,32 @@
 }
 
 .submit-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
+  background: transparent;
+  color: #00d9ff;
+  border: 2px solid #00d9ff;
   padding: 1.25rem 3rem;
-  border-radius: 12px;
+  border-radius: 4px;
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+  box-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .submit-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+  transform: none;
+  background: rgba(0, 217, 255, 0.1);
+  box-shadow: none;
+  color: #00ffff;
 }
 
 .submit-btn:disabled {
-  opacity: 0.7;
+  opacity: 0.5;
   cursor: not-allowed;
   transform: none;
 }
@@ -256,44 +278,47 @@
 .loading-spinner-small {
   width: 20px;
   height: 20px;
-  border: 2px solid rgba(255,255,255,0.3);
-  border-top: 2px solid white;
+  border: 2px solid rgba(0, 217, 255, 0.3);
+  border-top: 2px solid #00d9ff;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
 
 /* Preview */
 .poll-preview {
-  background: white;
+  background: #16192a;
   padding: 2rem;
-  border-radius: 20px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-  border-left: 4px solid #667eea;
+  border-radius: 4px;
+  box-shadow: none;
+  border: 2px solid #1e2139;
+  border-left: 3px solid #00d9ff;
 }
 
 .poll-preview h3 {
-  color: #2d3748;
+  color: #00d9ff;
   margin-bottom: 1.5rem;
   font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .preview-card {
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  background: #0f1229;
   padding: 2rem;
-  border-radius: 15px;
-  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  border: 1px solid #1e2139;
 }
 
 .preview-question {
   font-size: 1.25rem;
-  font-weight: 600;
-  color: #2d3748;
+  font-weight: 700;
+  color: #e4e6eb;
   margin-bottom: 1rem;
   line-height: 1.4;
 }
 
 .preview-description {
-  color: #718096;
+  color: #a0a6b8;
   margin-bottom: 1.5rem;
   line-height: 1.5;
 }
@@ -309,14 +334,14 @@
   align-items: center;
   gap: 0.75rem;
   padding: 1rem;
-  background: white;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  color: #2d3748;
+  background: #16192a;
+  border-radius: 4px;
+  border: 1px solid #1e2139;
+  color: #e4e6eb;
 }
 
 .option-bullet {
-  color: #667eea;
+  color: #00d9ff;
   font-weight: bold;
   font-size: 1.2rem;
 }
@@ -326,46 +351,46 @@
   .create-poll {
     padding: 1rem;
   }
-  
+
   .poll-form {
     padding: 2rem 1.5rem;
   }
-  
+
   .poll-preview {
     padding: 1.5rem;
   }
-  
+
   .preview-card {
     padding: 1.5rem;
   }
-  
+
   .duration-inputs {
     flex-direction: column;
   }
-  
+
   .form-select {
     min-width: unset;
   }
-  
+
   .option-input-group {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .remove-option-btn {
     align-self: flex-end;
     width: auto;
   }
-  
+
   .submit-btn {
     width: 100%;
     padding: 1rem 2rem;
   }
-  
+
   .form-header h2 {
     font-size: 2rem;
   }
-  
+
   .form-header p {
     font-size: 1rem;
   }
@@ -375,15 +400,15 @@
   .form-header h2 {
     font-size: 1.75rem;
   }
-  
+
   .poll-form {
     padding: 1.5rem 1rem;
   }
-  
+
   .preview-card {
     padding: 1rem;
   }
-  
+
   .submit-btn {
     font-size: 1rem;
   }

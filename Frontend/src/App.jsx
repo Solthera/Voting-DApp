@@ -42,8 +42,18 @@ function AppContent() {
         return (
           <PollDetail
             poll={selectedPoll}
-            onBack={() => setCurrentPage("dashboard")}
-            onEdit={() => console.log("Edit poll feature coming soon")}
+            onBack={() => setCurrentPage(selectedPoll?.isMyPoll ? "my-polls" : "dashboard")}
+          />
+        );
+      case "my-polls":
+        return (
+          <Dashboard
+            isMyPollsView={true}
+            onSelectPoll={(poll) => {
+              setSelectedPoll({ ...poll, isMyPoll: true });
+              setCurrentPage("poll-detail");
+            }}
+            onCreatePoll={() => setCurrentPage("create-poll")}
           />
         );
       default:
@@ -65,7 +75,11 @@ function AppContent() {
   };
 
   return (
-    <div className="app">
+    <div className="min-h-screen flex flex-col relative overflow-hidden bg-slate-900">
+      {/* Decorative background gradients */}
+      <div className="absolute top-0 -left-40 w-96 h-96 bg-blue-500/20 rounded-full mix-blend-screen filter blur-[100px] opacity-50 pointer-events-none"></div>
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full mix-blend-screen filter blur-[120px] opacity-40 pointer-events-none"></div>
+      
       <Header
         currentPage={currentPage}
         handleNavigation={handleNavigation}
@@ -76,11 +90,11 @@ function AppContent() {
         disconnectWallet={disconnectWallet}
       />
 
-      <main className="main-content">
-        <div className="page-container">{renderPage()}</div>
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 z-10">
+        <div className="w-full">{renderPage()}</div>
       </main>
 
-      {/* <Footer /> */}
+      <Footer />
     </div>
   );
 }

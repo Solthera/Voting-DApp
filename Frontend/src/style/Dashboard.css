@@ -12,24 +12,28 @@
 }
 
 .connect-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #16192a;
+  border: 2px solid #00d9ff;
   padding: 3rem;
-  border-radius: 20px;
+  border-radius: 8px;
   text-align: center;
-  color: white;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  color: #e4e6eb;
+  box-shadow: none;
   max-width: 500px;
 }
 
 .connect-card h2 {
   margin-bottom: 1rem;
   font-size: 2rem;
+  color: #00d9ff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .connect-card p {
   margin-bottom: 2rem;
   font-size: 1.1rem;
-  color: white !important; 
+  color: #a0a6b8 !important;
   opacity: 1;
 }
 
@@ -44,13 +48,15 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  backdrop-filter: blur(10px);
+  background: rgba(0, 217, 255, 0.05);
+  border-radius: 4px;
+  backdrop-filter: none;
+  border: 1px solid #1e2139;
 }
 
 .feature-icon {
   font-size: 1.5rem;
+  color: #00d9ff;
 }
 
 /* Dashboard Header */
@@ -65,35 +71,41 @@
 
 .header-text h1 {
   margin: 0 0 0.5rem 0;
-  color: #6f7b91;
+  color: #00d9ff;
   font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .header-text p {
   margin: 0;
-  color: #718096;
+  color: #a0a6b8;
   font-size: 1.1rem;
 }
 
 .create-poll-btn {
-  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
-  color: white;
-  border: none;
+  background: transparent;
+  color: #00d9ff;
+  border: 2px solid #00d9ff;
   padding: 1rem 2rem;
-  border-radius: 12px;
+  border-radius: 4px;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+  box-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .create-poll-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(72, 187, 120, 0.4);
+  transform: none;
+  background: rgba(0, 217, 255, 0.1);
+  box-shadow: none;
+  color: #00ffff;
 }
 
 /* Dashboard Controls */
@@ -113,45 +125,53 @@
 }
 
 .filter-btn {
-  background: #f7fafc;
-  color: #4a5568;
-  border: 2px solid #e2e8f0;
+  background: transparent;
+  color: #a0a6b8;
+  border: 2px solid #1e2139;
   padding: 0.75rem 1.5rem;
-  border-radius: 10px;
-  font-weight: 500;
+  border-radius: 4px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
 }
 
 .filter-btn:hover {
-  background: #edf2f7;
-  border-color: #cbd5e0;
+  background: transparent;
+  border-color: #00d9ff;
+  color: #00d9ff;
 }
 
 .filter-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-color: transparent;
+  background: rgba(0, 217, 255, 0.1);
+  color: #00d9ff;
+  border-color: #00d9ff;
 }
 
 .refresh-btn {
-  background: #4299e1;
-  color: white;
-  border: none;
+  background: transparent;
+  color: #a0a6b8;
+  border: 2px solid #1e2139;
   padding: 0.75rem 1.5rem;
-  border-radius: 10px;
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-weight: 500;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .refresh-btn:hover:not(:disabled) {
-  background: #3182ce;
-  transform: translateY(-1px);
+  background: transparent;
+  border-color: #00d9ff;
+  color: #00d9ff;
+  transform: none;
 }
 
 .refresh-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -168,8 +188,8 @@
 .loading-spinner {
   width: 50px;
   height: 50px;
-  border: 4px solid #e2e8f0;
-  border-top: 4px solid #667eea;
+  border: 3px solid #1e2139;
+  border-top: 3px solid #00d9ff;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -194,8 +214,9 @@
 .empty-card {
   text-align: center;
   padding: 3rem;
-  background: #f7fafc;
-  border-radius: 20px;
+  background: #16192a;
+  border-radius: 8px;
+  border: 2px dashed #1e2139;
   max-width: 400px;
 }
 
@@ -207,13 +228,15 @@
 
 .empty-card h3 {
   margin-bottom: 1rem;
-  color: #2d3748;
+  color: #00d9ff;
   font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .empty-card p {
   margin-bottom: 2rem;
-  color: #718096;
+  color: #a0a6b8;
   font-size: 1.1rem;
 }
 
@@ -225,13 +248,13 @@
 }
 
 .poll-card {
-  background: white;
-  border-radius: 16px;
+  background: #16192a;
+  border-radius: 4px;
   padding: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  border: 1px solid #e2e8f0;
+  border: 2px solid #1e2139;
   position: relative;
   overflow: hidden;
 }
@@ -242,17 +265,18 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  height: 3px;
+  background: #00d9ff;
 }
 
 .poll-card.ended::before {
-  background: linear-gradient(135deg, #fc8181 0%, #e53e3e 100%);
+  background: #ff6b6b;
 }
 
 .poll-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  transform: none;
+  border-color: #00d9ff;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
 }
 
 .poll-status {
@@ -264,32 +288,37 @@
 
 .status-badge {
   padding: 0.5rem 1rem;
-  border-radius: 20px;
+  border-radius: 4px;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .status-badge.active {
-  background: rgba(72, 187, 120, 0.1);
-  color: #38a169;
+  background: rgba(0, 217, 255, 0.1);
+  color: #00d9ff;
+  border: 1px solid #00d9ff;
 }
 
 .status-badge.ended {
-  background: rgba(252, 129, 129, 0.1);
-  color: #e53e3e;
+  background: rgba(255, 107, 107, 0.1);
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
 }
 
 .poll-id {
-  color: #718096;
+  color: #5a5f73;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
+  font-family: "Courier New", monospace;
 }
 
 .poll-question {
   margin: 0 0 1rem 0;
-  color: #2d3748;
+  color: #e4e6eb;
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -299,7 +328,7 @@
 
 .poll-description {
   margin: 0 0 1.5rem 0;
-  color: #718096;
+  color: #a0a6b8;
   font-size: 0.95rem;
   line-height: 1.5;
   display: -webkit-box;
@@ -310,6 +339,9 @@
 
 .poll-meta {
   margin-bottom: 1.5rem;
+  border-top: 1px solid #1e2139;
+  border-bottom: 1px solid #1e2139;
+  padding: 1rem 0;
 }
 
 .meta-item {
@@ -323,23 +355,25 @@
 }
 
 .meta-label {
-  color: #718096;
+  color: #5a5f73;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .meta-value {
-  color: #2d3748;
+  color: #e4e6eb;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .meta-value.active-text {
-  color: #38a169;
+  color: #00d9ff;
 }
 
 .meta-value.ended-text {
-  color: #e53e3e;
+  color: #ff6b6b;
 }
 
 .poll-actions {
@@ -348,19 +382,16 @@
 
 .view-poll-btn {
   width: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
+  background: transparent;
+  color: #00d9ff;
+  border: 2px solid #00d9ff;
   padding: 1rem;
-  border-radius: 10px;
-  font-weight: 600;
+  border-radius: 4px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
-}
-
-.view-poll-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 /* Responsive Design */
